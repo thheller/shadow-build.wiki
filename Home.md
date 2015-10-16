@@ -17,4 +17,6 @@ It is very opinionated on certain aspects of a "build" which I'll highlight firs
 
 - Modules work in `:none` (and any other `:optimizations`).
 
-- Macros can be required as in Clojure and do not require special treatment (must still be written in Clojure though). `(:require [any.ns :refer (a-macro)])` just works instead of `:refer-macros` and `:include-macros` is not required. Note: this is only true for Macro Namespaces that have an actual .cljs file (with a self-require). `(:require-macros ...)` works as in CLJS.  
+- Macros can be required as in Clojure and do not require special treatment (must still be written in Clojure though). `(:require [any.ns :refer (a-macro)])` just works instead of `:refer-macros` and `:include-macros` is not required. Note: this is only true for Macro Namespaces that have an actual .cljs file (with a self-require). `(:require-macros ...)` works as in CLJS.
+
+- There are plenty of CLJS Jira tickets that are non-issues (or fixed) in shadow-build. ;)
