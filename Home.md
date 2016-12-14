@@ -8,16 +8,14 @@ It is very opinionated on certain aspects of a "build" which I'll highlight firs
 
 - Each "build" is composed of one or more modules. Each module is represented by a generated javascript file. It is recommended to start with one module (ie. one .js file to include) and eventually split into multiple modules as your project grows.
 
-- Each "module" has one or more "main" namespaces. These namespaces either contain ```(defn ^:export a-fn [...] ...)``` functions or code that just executes when loading the file. You generally use these namespaces to interface with HTML. A module may depend on zero or more other modules. Each namespace can only be in ONE module, it will be moved automatically to the correct one in the dependency graph if multiple modules require it.
+- Each "module" has one or more "entry" namespaces. These namespaces either contain ```(defn ^:export a-fn [...] ...)``` functions or code that just executes when loading the file. You generally use these namespaces to interface with HTML. A module may depend on zero or more other modules. Each namespace can only be in ONE module, it will be moved automatically to the correct one in the dependency graph if multiple modules require it.
 
 
 ## Differences to CLJS
 
-- CLJS currently still allows to build without a "main" or "entry point", that is not possible with shadow-build.
+- CLJS currently still allows to build without an "entry point", that is not possible with shadow-build.
 
 - Modules work in `:none` (and any other `:optimizations`).
-
-- Macros can be required as in Clojure and do not require special treatment (must still be written in Clojure though). `(:require [any.ns :refer (a-macro)])` just works instead of `:refer-macros` and `:include-macros` is not required. Note: this is only true for Macro Namespaces that have an actual .cljs file (with a self-require). `(:require-macros ...)` works as in CLJS.
 
 - Full JS support (as long as it is closure-compliant). Just put it side by side with your .cljs and it just works. No `:libs` required.
 
