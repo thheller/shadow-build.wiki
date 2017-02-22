@@ -10,6 +10,8 @@ It is very opinionated on certain aspects of a "build" which I'll highlight firs
 
 - Each "module" has one or more "entry" namespaces. These namespaces either contain ```(defn ^:export a-fn [...] ...)``` functions or code that just executes when loading the file. You generally use these namespaces to interface with HTML. A module may depend on zero or more other modules. Each namespace can only be in ONE module, it will automatically be moved to the correct one in the dependency graph if multiple modules require it.
 
+
+
 ## CLJS things that shadow-build does not support
 
 Pretty much only because they are alpha and I have some doubts that they will reliably work on non-toy projects. 
@@ -18,7 +20,7 @@ Pretty much only because they are alpha and I have some doubts that they will re
 
 ## Differences to CLJS
 
-- CLJS currently still allows to build without an "entry point", that is not possible with shadow-build.
+- CLJS currently still allows to build without an "entry point" (ie. everything in one directory). That is not possible with shadow-build, you need at least one entry point so we can figure out which files to load.
 - Closure Modules work in `:none` (and any other `:optimizations`).
 - Full Closure JS support. Just put it side by side with your .cljs and it just works. No `:libs` required.
-
+- shadow-build overall is much stricter than CLJS. Several things that are allowed/ignored in CLJS will cause warnings or errors. I consider these things bugs so I fixed them, some have pending CLJS JIRA issues. If you see warnings that you didn't see before that is why.
