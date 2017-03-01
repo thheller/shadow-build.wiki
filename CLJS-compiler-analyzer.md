@@ -19,3 +19,5 @@ Writing them down here so I don't forget, also monitor them in case something up
 - `load-core` also calls `(cljs.analyzer/intern-macros 'cljs.core)` for EVERY SINGLE FORM.
 
 - `(def implicit-nses '#{goog goog.object goog.string goog.array Math String})`. I can understand `goog`, `Math`, `String`, but why are the other implicit for every single `ns`? Would the `:require` hurt so much? `cljs.core` already ensures that they are loaded.
+
+
